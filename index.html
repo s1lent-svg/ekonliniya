@@ -1,1 +1,125 @@
-<!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#153b68"/><title>ЭконЛиния</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>ЭконЛиния — экономика для ЕГЭ</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--text:#172033;--muted:#667085;--line:#e4e9f1;--accent:#2563eb;--accent2:#dbeafe;--good:#16834b;--bad:#c0392b;--shadow:0 12px 32px #14213d0d}
+[data-theme="dark"]{--bg:#0d1422;--panel:#151f30;--text:#edf2fa;--muted:#a5b1c3;--line:#2a374c;--accent:#78a7ff;--accent2:#233a60;--good:#65d69a;--bad:#ff8b82;--shadow:0 12px 32px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10213d,#174c83);color:#fff;padding:22px max(18px,calc((100% - 1100px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:850;font-size:25px;letter-spacing:.2px}.brand span{color:#8fc0ff}.sub{color:#d7e6fb;font-size:14px;margin-top:3px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.navbtn,.theme{border:1px solid #ffffff44;background:#ffffff12;color:white;border-radius:12px;padding:9px 14px;font-weight:650;cursor:pointer}.navbtn.active{background:#fff;color:#14345d}
+main{max-width:1100px;margin:26px auto;padding:0 18px 60px}.hero{padding:24px;border-radius:22px;background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line);display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.12;margin:0 0 12px}.hero p{color:var(--muted);margin:0 0 18px}.hero-art{background:linear-gradient(140deg,#dceafe,#b6d5ff);border-radius:18px;min-height:170px;display:grid;place-items:center;color:#173b6b;font-size:64px}
+[data-theme="dark"] .hero-art{background:linear-gradient(140deg,#243d61,#182b49);color:#b9d6ff}
+.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--accent);color:white;font-weight:700;cursor:pointer}.btn.secondary{background:var(--accent2);color:var(--text)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.section{display:none;margin-top:24px}.section.active{display:block}.section h2{font-size:25px;margin:0 0 6px}.lead{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted)}.tag{display:inline-block;background:var(--accent2);color:var(--accent);font-size:12px;font-weight:750;padding:4px 8px;border-radius:20px;margin-bottom:9px}
+.topic{cursor:pointer;transition:transform .15s}.topic:hover{transform:translateY(-2px)}.topic small{display:block;color:var(--accent);font-weight:700;margin-top:12px}
+.back{margin-bottom:15px}.detail{max-width:800px}.detail h2{margin-bottom:12px}.detail p{color:var(--muted)}.detail ul{padding-left:22px}.detail li{margin:7px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px 12px;border-radius:11px}
+.question{font-size:19px;font-weight:750;margin:12px 0 18px}.answers{display:grid;gap:10px}.answer{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);text-align:left;color:var(--text);cursor:pointer}.answer:hover{border-color:var(--accent)}.answer.chosen{border:2px solid var(--accent);background:var(--accent2)}.answer.correct{border:2px solid var(--good)}.answer.wrong{border:2px solid var(--bad)}
+.feedback{margin-top:15px;padding:14px;border-radius:12px;background:var(--accent2);display:none}.feedback.show{display:block}.muted{color:var(--muted)}.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--accent);width:0}
+.statrow{display:flex;gap:12px;flex-wrap:wrap}.stat{flex:1;min-width:120px}.stat strong{font-size:27px;display:block}.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.hero-art{min-height:100px;font-size:44px}.brand{font-size:22px}main{margin-top:16px}.navbtn{padding:8px 11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">Экон<span>Линия</span></div><div class="sub">Экономика простым языком · подготовка к обществознанию</div></div><button class="theme" id="themeBtn">☾ Тема</button></div>
+ <nav>
+  <button class="navbtn active" data-tab="home">Главная</button>
+  <button class="navbtn" data-tab="topics">Темы</button>
+  <button class="navbtn" data-tab="test">Тестирование</button>
+  <button class="navbtn" data-tab="profile">Мой прогресс</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="section active">
+ <div class="hero"><div><h1>Разберись в экономике — шаг за шагом</h1><p>Короткие конспекты, проверочные вопросы и разбор ошибок. Учись в удобном темпе и возвращайся к сложным темам.</p><button class="btn" onclick="showTab('topics')">Перейти к темам</button> <button class="btn secondary" onclick="showTab('test')">Начать тест</button></div><div class="hero-art">📈</div></div>
+ <div class="grid" style="margin-top:16px"><div class="card"><span class="tag">18 тем</span><h3>Понятные конспекты</h3><p>Основные определения и признаки без лишней воды.</p></div><div class="card"><span class="tag">Практика</span><h3>Проверка знаний</h3><p>Выбирай отдельные темы или проходи общий тест.</p></div><div class="card"><span class="tag">Личный прогресс</span><h3>История результатов</h3><p>Результаты сохраняются в этом браузере на устройстве.</p></div></div>
+</section>
+<section id="topics" class="section">
+ <h2>Темы по экономике</h2><p class="lead">Выбери тему, чтобы открыть краткий конспект.</p><div id="topicGrid" class="grid"></div>
+</section>
+<section id="reader" class="section">
+ <button class="btn secondary back" onclick="showTab('topics')">← Все темы</button><div class="card detail" id="topicDetail"></div>
+</section>
+<section id="test" class="section">
+ <h2>Тестирование</h2><p class="lead">Выбери режим и проверь, насколько хорошо усвоил материал.</p>
+ <div class="controls"><select id="testMode" class="select"><option value="all">Все темы</option><option value="selected">Выбрать тему</option></select><select id="testTopic" class="select" disabled></select><button class="btn" id="startTest">Начать тест</button></div>
+ <div id="quizArea" class="card" style="display:none"><div class="muted" id="qCounter"></div><div class="progress"><div id="qProgress"></div></div><div class="question" id="qText"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="controls"><button class="btn" id="nextQ" disabled>Далее</button></div></div>
+ <div id="quizResult"></div>
+</section>
+<section id="profile" class="section">
+ <h2>Мой прогресс</h2><p class="lead">Статистика хранится только в памяти браузера на этом устройстве. Регистрация не нужна.</p>
+ <div class="grid statrow"><div class="card stat"><span class="muted">Пройдено тестов</span><strong id="statTests">0</strong></div><div class="card stat"><span class="muted">Правильных ответов</span><strong id="statCorrect">0%</strong></div><div class="card stat"><span class="muted">Всего вопросов</span><strong id="statQuestions">0</strong></div></div>
+ <h3 style="margin-top:22px">Последние результаты</h3><div id="history"></div><button class="btn secondary" id="clearHistory" style="margin-top:14px">Очистить историю</button>
+</section>
+</main><footer>ЭконЛиния · Учебный проект. Вопросы тренировочные и не являются официальным банком заданий ЕГЭ.</footer>
+<script>
+const topics=[
+["Экономика как наука","Экономика изучает, как люди и общество используют ограниченные ресурсы для производства, распределения, обмена и потребления благ.","Главная проблема — ограниченность ресурсов при безграничности потребностей. Экономические блага создаются для удовлетворения потребностей. Факторы производства: труд, земля, капитал и предпринимательские способности; иногда отдельно выделяют информацию.","Микроэкономика изучает поведение отдельных потребителей и фирм, макроэкономика — экономику страны в целом."],
+["Потребности и блага","Потребность — осознанная нужда человека в чём-либо. Блага — средства удовлетворения потребностей.","Потребности бывают материальными и духовными, индивидуальными и общественными, первичными и вторичными. Блага делятся на свободные и экономические. Экономические блага ограничены и имеют альтернативную стоимость.","Пример: вода из доступного природного источника может быть свободным благом, а бутилированная вода — экономическим."],
+["Факторы производства и факторные доходы","Факторы производства — ресурсы, которые используются для создания товаров и услуг.","Труд приносит заработную плату; земля и природные ресурсы — ренту; капитал — процент; предпринимательские способности — прибыль. Капитал в экономике — созданные человеком средства производства.","Факторные доходы показывают, как вознаграждаются владельцы ресурсов."],
+["Экономические системы","Экономическая система — способ организации хозяйственной жизни общества.","Традиционная система опирается на обычаи; командная — на централизованные решения государства; рыночная — на частную собственность, конкуренцию и свободное ценообразование; смешанная сочетает рынок и государственное регулирование.","В реальности большинство современных стран имеют смешанную экономику."],
+["Собственность","Собственность — отношения по поводу владения, пользования и распоряжения благами.","Владение означает фактическое обладание вещью; пользование — извлечение её полезных свойств; распоряжение — определение юридической судьбы имущества. Формы собственности: частная, государственная, муниципальная и иные.","Собственник квартиры может жить в ней, сдавать её или продать."],
+["Рынок и рыночный механизм","Рынок — система отношений между продавцами и покупателями по поводу обмена товаров и услуг.","Рынок выполняет регулирующую, информационную, посредническую и стимулирующую функции. Цена передаёт информацию о соотношении спроса и предложения. Условия рынка: конкуренция, свобода выбора и обмен.","Рыночный механизм помогает согласовать интересы покупателей и производителей."],
+["Спрос","Спрос — желание и возможность покупателей приобрести товар по определённой цене.","Закон спроса: при прочих равных условиях повышение цены обычно ведёт к снижению величины спроса, а снижение цены — к её росту. На спрос также влияют доходы, вкусы, цены товаров-заменителей и ожидания.","Изменение цены самого товара вызывает движение по кривой спроса; изменение иных факторов — сдвиг кривой."],
+["Предложение","Предложение — готовность и возможность производителей продать определённое количество товара.","Закон предложения: при прочих равных условиях рост цены обычно увеличивает величину предложения. На предложение влияют издержки, технологии, налоги, субсидии, число продавцов и ожидания производителей.","Совершенствование технологии может увеличить предложение даже при неизменной цене."],
+["Рыночное равновесие","Рыночное равновесие возникает, когда величина спроса равна величине предложения.","Равновесная цена уравновешивает интересы покупателей и продавцов. Цена выше равновесной может вызвать избыток товара, ниже — дефицит. Изменение спроса или предложения меняет равновесную цену и количество.","Дефицит — ситуация, когда при данной цене покупатели хотят купить больше, чем продавцы готовы продать."],
+["Конкуренция и её виды","Конкуренция — соперничество участников рынка за лучшие условия производства и продажи.","Совершенная конкуренция предполагает множество продавцов и однородный товар. Монополистическая конкуренция — множество продавцов дифференцированных товаров. Олигополия — несколько крупных фирм. Монополия — один продавец без близких заменителей.","Конкуренция стимулирует снижение издержек, улучшение качества и развитие технологий."],
+["Предпринимательство и фирма","Предпринимательство — самостоятельная деятельность на свой риск, направленная на систематическое получение прибыли.","Предприниматель организует факторы производства, принимает решения и несёт риск. Фирмы могут различаться по размеру, форме собственности и организационно-правовой форме. Цель коммерческой организации — извлечение прибыли.","Предпринимательский риск связан с неопределённостью результатов хозяйственной деятельности."],
+["Издержки и прибыль","Издержки — затраты фирмы на производство товаров и услуг.","Постоянные издержки не зависят от объёма выпуска в краткосрочном периоде; переменные меняются вместе с выпуском. Общие издержки равны сумме постоянных и переменных. Прибыль — разница между выручкой и общими издержками.","Если выручка 100 000 рублей, а издержки 75 000 рублей, прибыль равна 25 000 рублей."],
+["Рынок труда и безработица","Рынок труда — сфера отношений между работниками и работодателями по поводу найма рабочей силы.","Заработная плата — цена труда. Безработица — ситуация, когда часть экономически активного населения не имеет работы, но ищет её и готова приступить. Виды: фрикционная, структурная и циклическая.","Государство поддерживает занятость через службы занятости, переобучение и создание условий для развития экономики."],
+["Деньги и инфляция","Деньги — особый товар или средство, выполняющее роль всеобщего эквивалента.","Функции денег: мера стоимости, средство обращения, средство платежа, средство накопления и мировые деньги. Инфляция — устойчивый рост общего уровня цен, при котором покупательная способность денег снижается.","Умеренная инфляция отличается от гиперинфляции темпами роста цен."],
+["Банковская система и кредит","Банковская система обычно включает центральный банк и коммерческие банки.","Центральный банк проводит денежно-кредитную политику, выпускает наличные деньги и осуществляет надзор. Коммерческие банки принимают вклады, выдают кредиты и проводят платежи. Кредит предоставляется на условиях возвратности, срочности и платности.","Процент по кредиту — плата за пользование заёмными средствами."],
+["Государство в экономике","Государство регулирует экономику, чтобы поддерживать стабильность и решать общественно значимые задачи.","Инструменты: налоги, государственные расходы, бюджетная и денежно-кредитная политика, антимонопольное регулирование, поддержка общественных благ. Общественные блага обладают неисключаемостью и неконкурентностью в потреблении.","Примеры общественных благ — национальная оборона и уличное освещение."],
+["Государственный бюджет и налоги","Государственный бюджет — план доходов и расходов государства на определённый период.","Доходы бюджета включают налоги и неналоговые поступления; расходы направляются на образование, здравоохранение, оборону, инфраструктуру и другие задачи. Бюджет бывает сбалансированным, профицитным или дефицитным.","Налоги бывают прямыми и косвенными. Прямой налог взимается с дохода или имущества, косвенный включается в цену товара."],
+["Экономический рост и ВВП","Экономический рост — долговременное увеличение объёма производства товаров и услуг.","ВВП — рыночная стоимость конечных товаров и услуг, произведённых внутри страны за определённый период. Экстенсивный рост достигается за счёт увеличения количества ресурсов, интенсивный — за счёт повышения эффективности и технологий.","Номинальный ВВП рассчитывается в текущих ценах, реальный — с учётом изменения уровня цен."]
+];
+const questions=[
+[0,"Что изучает экономика как наука?",["Историю государств","Использование ограниченных ресурсов для удовлетворения потребностей","Только движение денег","Правила политической борьбы"],1,"Экономика изучает выбор способов использования ограниченных ресурсов для удовлетворения потребностей."],
+[1,"Что из перечисленного относится к экономическим благам?",["Воздух в обычных условиях","Солнечный свет","Бутылка питьевой воды в магазине","Ветер"],2,"Экономические блага ограничены и обычно требуют затрат на производство или получение."],
+[2,"Какой фактор производства приносит доход в форме заработной платы?",["Труд","Земля","Капитал","Предпринимательство"],0,"Заработная плата — доход владельца фактора производства «труд»."],
+[3,"Для какой системы характерно централизованное планирование?",["Рыночной","Командной","Традиционной","Только смешанной"],1,"В командной экономике основные хозяйственные решения принимает государство."],
+[4,"Что означает распоряжение собственностью?",["Фактическое обладание","Извлечение полезных свойств","Определение юридической судьбы имущества","Охрана имущества"],2,"Распоряжение позволяет, например, продать, подарить или завещать имущество."],
+[5,"Что является одним из признаков рыночной экономики?",["Полное отсутствие конкуренции","Свободное ценообразование","Распределение всех ресурсов по традиции","Единый государственный план"],1,"Рыночная цена формируется под влиянием спроса и предложения."],
+[6,"Что обычно происходит с величиной спроса при повышении цены товара?",["Растёт","Снижается","Неизменно растёт","Всегда становится нулевой"],1,"По закону спроса при прочих равных условиях повышение цены снижает величину спроса."],
+[7,"Как обычно влияет снижение издержек производства на предложение?",["Сокращает предложение","Увеличивает предложение","Не влияет никогда","Полностью устраняет спрос"],1,"При снижении издержек производителям выгоднее предлагать больше товара."],
+[8,"Что возникает, если при данной цене спрос превышает предложение?",["Избыток","Дефицит","Профицит бюджета","Монополия"],1,"Дефицит означает, что покупатели хотят приобрести больше товара, чем продавцы готовы продать."],
+[9,"Как называется рынок, на котором действует один продавец?",["Олигополия","Монополия","Совершенная конкуренция","Монопсония"],1,"Монополия — рыночная структура с одним продавцом и отсутствием близких заменителей."],
+[10,"Что является характерным признаком предпринимательства?",["Отсутствие риска","Самостоятельность и риск","Гарантированная прибыль","Запрет на инициативу"],1,"Предприниматель действует самостоятельно и несёт риск возможных убытков."],
+[11,"Выручка фирмы равна 90 тыс. рублей, издержки — 65 тыс. рублей. Чему равна прибыль?",["25 тыс. рублей","65 тыс. рублей","90 тыс. рублей","155 тыс. рублей"],0,"Прибыль = выручка − общие издержки: 90 − 65 = 25 тыс. рублей."],
+[12,"К какому виду безработицы относится потеря работы из-за спада производства в экономике?",["Фрикционная","Циклическая","Структурная","Сезонная"],1,"Циклическая безработица связана со спадом деловой активности."],
+[13,"Что означает инфляция?",["Устойчивое снижение общего уровня цен","Устойчивый рост общего уровня цен","Рост производства одного товара","Увеличение числа банков"],1,"При инфляции общий уровень цен растёт, а покупательная способность денег снижается."],
+[14,"Какова основная роль центрального банка?",["Продажа товаров населению","Проведение денежно-кредитной политики и регулирование банковской системы","Выдача зарплаты всем работникам","Управление частными магазинами"],1,"Центральный банк отвечает за денежно-кредитную политику и надзор в банковской сфере."],
+[15,"Какой пример относится к общественным благам?",["Личная одежда","Национальная оборона","Частный автомобиль","Билет в кино"],1,"Общественные блага характеризуются неисключаемостью и неконкурентностью в потреблении."],
+[16,"Какой налог является косвенным?",["Налог на доходы физических лиц","Налог на имущество","Налог на добавленную стоимость","Налог на прибыль организаций"],2,"НДС включается в цену товара или услуги, поэтому относится к косвенным налогам."],
+[17,"Что характеризует интенсивный экономический рост?",["Увеличение числа работников без изменения технологий","Рост выпуска за счёт повышения эффективности и новых технологий","Увеличение площади территории","Рост числа природных ресурсов"],1,"Интенсивный рост связан с повышением производительности и эффективным использованием ресурсов."]
+];
+let current=[],pos=0,score=0,answered=false,chosen=-1;
+const $=id=>document.getElementById(id);
+function showTab(id){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='profile')renderProfile();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderTopics(){ $('topicGrid').innerHTML=topics.map((t,i)=>`<article class="card topic" onclick="openTopic(${i})"><span class="tag">Тема ${i+1}</span><h3>${t[0]}</h3><p>${t[1]}</p><small>Открыть конспект →</small></article>`).join('');}
+function openTopic(i){const t=topics[i];$('topicDetail').innerHTML=`<span class="tag">Тема ${i+1} из ${topics.length}</span><h2>${t[0]}</h2><p>${t[1]}</p><h3>Главное</h3><p>${t[2]}</p><h3>Пример и пояснение</h3><p>${t[3]}</p><button class="btn" onclick="startTopicTest(${i})">Проверить себя по теме</button>`;showTab('reader');}
+function fillSelect(){$('testTopic').innerHTML=topics.map((t,i)=>`<option value="${i}">${i+1}. ${t[0]}</option>`).join('');}
+$('testMode').addEventListener('change',()=>{$('testTopic').disabled=$('testMode').value!=='selected';});
+function startTopicTest(i){$('testMode').value='selected';$('testTopic').value=i;startQuiz([i]);showTab('test');}
+$('startTest').onclick=()=>startQuiz($('testMode').value==='all'?null:[Number($('testTopic').value)]);
+function startQuiz(topicIds){current=questions.map((q,i)=>({...q,id:i})).filter(q=>!topicIds||topicIds.includes(q[0]));pos=0;score=0;answered=false;$('quizArea').style.display='block';$('quizResult').innerHTML='';renderQuestion();}
+function renderQuestion(){let q=current[pos];answered=false;chosen=-1;$('qCounter').textContent=`Вопрос ${pos+1} из ${current.length}`;$('qProgress').style.width=`${pos/current.length*100}%`;$('qText').textContent=q[1];$('answers').innerHTML=q[2].map((a,i)=>`<button class="answer" data-i="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('');$('feedback').className='feedback';$('feedback').textContent='';$('nextQ').disabled=true;$('nextQ').textContent=pos===current.length-1?'Завершить тест':'Далее';document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>chooseAnswer(Number(b.dataset.i)));}
+function chooseAnswer(i){if(answered)return;answered=true;chosen=i;let q=current[pos];if(i===q[3])score++;document.querySelectorAll('.answer').forEach((b,n)=>{b.disabled=true;if(n===q[3])b.classList.add('correct');if(n===i&&i!==q[3])b.classList.add('wrong');});$('feedback').innerHTML=`<strong>${i===q[3]?'Верно!':'Пока неверно.'}</strong> ${q[4]}`;$('feedback').classList.add('show');$('nextQ').disabled=false;$('qProgress').style.width=`${(pos+1)/current.length*100}%`;}
+$('nextQ').onclick=()=>{if(!answered)return;if(pos<current.length-1){pos++;renderQuestion();}else finishQuiz();};
+function finishQuiz(){let pct=Math.round(score/current.length*100);$('quizArea').style.display='none';$('quizResult').innerHTML=`<div class="card"><span class="tag">Результат</span><h2>Тест завершён</h2><p>Правильных ответов: <b>${score} из ${current.length}</b> (${pct}%).</p><button class="btn" onclick="startQuiz(null)">Пройти общий тест ещё раз</button></div>`;let h=JSON.parse(localStorage.getItem('ekon_history')||'[]');h.unshift({date:new Date().toLocaleString('ru-RU'),score,total:current.length,pct});localStorage.setItem('ekon_history',JSON.stringify(h.slice(0,20)));}
+function renderProfile(){let h=JSON.parse(localStorage.getItem('ekon_history')||'[]');let total=h.reduce((a,x)=>a+x.total,0),correct=h.reduce((a,x)=>a+x.score,0);$('statTests').textContent=h.length;$('statQuestions').textContent=total;$('statCorrect').textContent=total?Math.round(correct/total*100)+'%':'0%';$('history').innerHTML=h.length?h.map(x=>`<div class="card" style="margin:9px 0"><b>${x.pct}% — ${x.score} из ${x.total}</b><div class="muted">${x.date}</div></div>`).join(''):'<div class="empty">Пока нет результатов. Пройди первый тест!</div>';}
+$('clearHistory').onclick=()=>{if(confirm('Очистить историю тестов?')){localStorage.removeItem('ekon_history');renderProfile();}};
+$('themeBtn').onclick=()=>{let dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('ekon_theme',dark?'dark':'light');$('themeBtn').textContent=dark?'☀ Светлая тема':'☾ Тёмная тема';};
+if(localStorage.getItem('ekon_theme')==='dark'){document.documentElement.dataset.theme='dark';$('themeBtn').textContent='☀ Светлая тема';}
+renderTopics();fillSelect();renderProfile();
+</script>
+</body></html>
